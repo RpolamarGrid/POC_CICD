@@ -1,15 +1,20 @@
 pipeline {
     agent any
+
+    triggers {
+        pollSCM('H/5 * * * *')
+    }
+
     stages {
         stage('Checkout') {
             steps {
-                // Pulls code from the configured branch in Jenkins
                 checkout scm
             }
-        
+        }
+
         stage('Install & Build') {
             steps {
-                // Use 'bat' instead of 'sh' if running on Windows
+                // Replace 'sh' with 'bat' if your localhost Jenkins is on Windows
                 sh 'npm install'
                 sh 'npm run build'
                 sh 'npm run dev'
